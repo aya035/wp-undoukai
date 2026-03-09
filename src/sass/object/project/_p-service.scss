@@ -210,22 +210,12 @@
   border-radius: rem(4);
   overflow: hidden;
   cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.3s;
 
   @include mq(md) {
     flex: 0 0 rem(82);
     width: rem(82);
     height: auto;
   }
-}
-
-.p-service__slider-thumb.is-active {
-  opacity: 1;
-}
-
-.p-service__slider-thumb:hover {
-  opacity: 1;
 }
 
 .p-service__slider-thumb img {

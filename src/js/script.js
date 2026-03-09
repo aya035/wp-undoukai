@@ -24,7 +24,7 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
     $('body').css('overflow', '');
   });
 
-  // Service Slider - CSSアニメーションと同期
+  // Service Slider
   const $mainTrack = $('.p-service__slider-main-track');
   const $thumbs = $('.p-service__slider-thumb');
   const $dots = $('.p-service__slider-dot');
@@ -38,27 +38,46 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
     $thumbs.filter('[data-index="' + index + '"]').first().addClass('is-active');
   }
 
-  function updateSlider(index) {
+  function updateSlider(index, instant) {
+    if (instant) {
+      $mainTrack.css('transition', 'none');
+    } else {
+      $mainTrack.css('transition', 'transform 0.5s ease');
+    }
     currentIndex = index;
     $mainTrack.css('transform', 'translateX(-' + (currentIndex * 100) + '%)');
     $dots.removeClass('is-active');
-    $dots.eq(currentIndex).addClass('is-active');
-    updateActiveThumb(currentIndex);
+    $dots.eq(currentIndex % totalSlides).addClass('is-active');
+    updateActiveThumb(currentIndex % totalSlides);
   }
 
   function startSlideSync() {
     setInterval(function() {
-      const nextIndex = (currentIndex + 1) % totalSlides;
-      updateSlider(nextIndex);
+      const nextIndex = currentIndex + 1;
+      if (nextIndex > totalSlides) {
+        // 5枚目（複製）から瞬時に1枚目へ
+        updateSlider(0, true);
+        setTimeout(function() {
+          updateSlider(1, false);
+        }, 50);
+      } else if (nextIndex === totalSlides) {
+        // 4枚目から5枚目（複製）へ
+        updateSlider(nextIndex, false);
+        setTimeout(function() {
+          updateSlider(0, true);
+        }, 500);
+      } else {
+        updateSlider(nextIndex, false);
+      }
     }, slideInterval);
   }
 
   $dots.on('click', function() {
-    updateSlider($(this).data('index'));
+    updateSlider($(this).data('index'), false);
   });
 
   $thumbs.on('click', function() {
-    updateSlider($(this).data('index'));
+    updateSlider($(this).data('index'), false);
   });
 
   if ($mainTrack.length > 0) {

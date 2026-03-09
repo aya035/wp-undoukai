@@ -39,10 +39,6 @@
             </div>
           </div>
         </div>
-        <a href="<?php echo esc_url(home_url('/recruit/')); ?>" class="p-mv__cta">
-          <span class="p-mv__cta-ja">募集状況</span>
-          <span class="p-mv__cta-en">Recruit</span>
-        </a>
       </div>
       <div class="p-mv__scroll">
         <span class="p-mv__scroll-line"></span>

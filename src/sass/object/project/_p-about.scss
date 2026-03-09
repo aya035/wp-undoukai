@@ -110,7 +110,6 @@
   box-shadow: 0 0 rem(4) rgba(245, 234, 243, 1);
 
   @include mq(md) {
-    max-width: rem(352);
     margin-top: rem(18);
     padding: rem(10) rem(18) rem(20);
   }

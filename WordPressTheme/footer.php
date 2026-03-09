@@ -108,6 +108,15 @@
     </div>
   </footer>
 
+  <!-- Fixed CTA -->
+  <a href="<?php echo esc_url(home_url('/recruit/')); ?>" class="p-fixed-cta">
+    <span class="p-fixed-cta__ja">募集状況</span>
+    <span class="p-fixed-cta__en">Recruit</span>
+    <svg class="p-fixed-cta__arrow" width="8" height="30" viewBox="0 0 8 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3.32809 29.3536C3.52335 29.5488 3.83993 29.5488 4.03519 29.3536L7.21717 26.1716C7.41244 25.9763 7.41244 25.6597 7.21717 25.4645C7.02191 25.2692 6.70533 25.2692 6.51007 25.4645L3.68164 28.2929L0.853214 25.4645C0.657951 25.2692 0.341369 25.2692 0.146107 25.4645C-0.0491555 25.6597 -0.0491555 25.9763 0.146107 26.1716L3.32809 29.3536ZM3.68164 0L3.18164 0L3.18164 29H3.68164H4.18164L4.18164 0L3.68164 0Z" fill="white"/>
+    </svg>
+  </a>
+
   <?php wp_footer(); ?>
 </body>
 </html>
