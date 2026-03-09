@@ -1,0 +1,164 @@
+@use "global" as *;
+
+
+
+.p-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: rem(70);
+  margin: 0 auto;
+  padding: 0 rem(24);
+
+  @include mq(md) {
+    height: rem(40);
+    padding: 0 rem(12);
+  }
+}
+
+.p-header__logo {
+  width: rem(257);
+
+  @include mq(md) {
+    width: rem(149);
+  }
+}
+
+.p-header__logo a {
+  display: block;
+  text-decoration: none;
+}
+
+.p-header__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.p-header__right {
+  display: flex;
+  align-items: center;
+  gap: rem(45);
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-header__menu {
+  display: flex;
+  gap: rem(32);
+}
+
+.p-header__item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #242424;
+  transition: opacity 0.3s;
+}
+
+.p-header__item a:hover {
+  opacity: 0.7;
+}
+
+.p-header__item-en {
+  font-family: $second-font-family;
+  font-size: rem(18);
+  font-weight: $normal;
+  line-height: 1.21;
+  text-align: center;
+}
+
+.p-header__item-ja {
+  font-family: $second-font-family;
+  font-size: rem(12);
+  font-weight: $normal;
+  line-height: 1.21;
+  text-align: center;
+}
+
+.p-header__buttons {
+  display: flex;
+  align-items: center;
+  gap: rem(16);
+}
+
+.p-header__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(165);
+  padding: rem(8);
+  border-radius: rem(12);
+  font-family: $second-font-family;
+  font-size: rem(18);
+  font-weight: $normal;
+  line-height: 1.21;
+  text-decoration: none;
+  color: $white;
+  transition: opacity 0.3s;
+}
+
+.p-header__btn:hover {
+  opacity: 0.85;
+}
+
+.p-header__btn--contact {
+  background-color: $accent-green;
+}
+
+.p-header__btn--recruit {
+  background-color: $primary;
+}
+
+.p-header__hamburger {
+  display: none;
+  width: rem(15);
+  height: rem(8);
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  @include mq(md) {
+    display: block;
+  }
+}
+
+.p-header__hamburger span {
+  display: block;
+  width: 100%;
+  height: rem(1);
+  background-color: $black;
+  position: absolute;
+  left: 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.p-header__hamburger span:nth-child(1) {
+  top: 0;
+}
+
+.p-header__hamburger span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.p-header__hamburger span:nth-child(3) {
+  bottom: 0;
+}
+
+.p-header__hamburger.is-open span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.p-header__hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.p-header__hamburger.is-open span:nth-child(3) {
+  bottom: 50%;
+  transform: translateY(50%) rotate(-45deg);
+}

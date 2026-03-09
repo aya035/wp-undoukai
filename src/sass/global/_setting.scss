@@ -1,0 +1,65 @@
+@use "sass:math";
+
+
+
+// インナー幅設定
+// コンテンツのインナー幅（最も共通の幅が多い部分）
+$l-inner: 1200px;
+// ※キャンバス幅ではなくインナーの幅を指す
+
+// 余白
+$padding-pc: 25px;
+$padding-sp: 12px;
+// ※PC時：デザインカンプの余白の幅ではない。PC時は通常25pxで大丈夫！
+
+////////////////////
+// フォント設定
+////////////////////
+
+$base-font-family: "Noto Sans JP", sans-serif;
+$second-font-family: "Inter", sans-serif;
+// ※検証ツールでしっかり反映されているか確認する
+
+body {
+  font-family: $base-font-family;
+}
+
+// フォントウェイト
+$regular: 300;
+$normal: 400;
+$medium: 500;
+$bold: 700;
+
+////////////////////
+// 色の指定
+////////////////////
+
+// メインカラー
+$primary: #baa05f;
+
+// テキストカラー
+$black: #333;
+$white: #fff;
+
+// 背景カラー
+$bg-gray: #f7f7f7;
+$bg-gray-light: #f8f8f8;
+$bg-gray-dark: #f3f3f3;
+
+// その他
+$gray: #ddd;
+$gold: #baa05f;
+$green-light: #e9f3df;
+$pink-light: #f5eaf3;
+
+// Figmaデザイン追加色
+$accent-green: #85cbc2;
+$navy: #0a2167;
+$error-red: #f26769;
+$border-dark: #444444;
+$text-gray: #aeaeae;
+$line-gray: #848484;
+$third-font-family: "Noto Serif JP", serif;
+
+
+

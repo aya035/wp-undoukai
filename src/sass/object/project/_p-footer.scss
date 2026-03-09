@@ -1,0 +1,400 @@
+@use "global" as *;
+
+.p-footer {
+  position: relative;
+  background-color: #dddddd;
+  overflow: hidden;
+}
+
+.p-footer__bg {
+  position: absolute;
+  top: rem(-46);
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.5;
+
+  @include mq(md) {
+    top: 0;
+    left: 0;
+  }
+}
+
+.p-footer__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center left;
+}
+
+.p-footer__content {
+  position: relative;
+  display: flex;
+  z-index: 1;
+
+  @include mq(md) {
+    flex-direction: column;
+  }
+}
+
+.p-footer__menu {
+  position: relative;
+  width: 100%;
+  max-width: rem(463);
+  padding: rem(92) rem(83) rem(100);
+  flex-shrink: 0;
+
+  @include mq(md) {
+    max-width: 100%;
+    padding: rem(38) rem(39) rem(46);
+  }
+}
+
+.p-footer__menu::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(247, 249, 250, 0.2);
+  z-index: -2;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-footer__menu::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba($white, 0.6);
+  z-index: -1;
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-footer__logo {
+  width: rem(274);
+  margin: auto;
+
+  @include mq(md) {
+    width: rem(274);
+  }
+}
+
+.p-footer__logo a {
+  display: block;
+}
+
+.p-footer__logo img {
+  width: 100%;
+  height: auto;
+}
+
+.p-footer__nav {
+  margin-top: rem(38);
+
+  @include mq(md) {
+    margin-top: rem(20);
+  }
+}
+
+.p-footer__nav-group {
+  margin-top: rem(30);
+
+  @include mq(md) {
+    margin-top: rem(28);
+  }
+}
+
+.p-footer__nav-group:first-child {
+  margin-top: 0;
+}
+
+.p-footer__nav-title {
+  font-family: $second-font-family;
+  font-size: rem(18);
+  font-weight: $bold;
+  color: $black;
+  line-height: 1.78;
+  border-bottom: rem(1) solid #242424;
+  padding-bottom: rem(2);
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-footer__nav-title a {
+  color: $black;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.p-footer__nav-title a:hover {
+  opacity: 0.7;
+}
+
+.p-footer__nav-list {
+  list-style: none;
+  margin-top: rem(8);
+}
+
+.p-footer__nav-list li {
+  margin-top: rem(0);
+}
+
+.p-footer__nav-list a {
+  font-family: $second-font-family;
+  font-size: rem(16);
+  font-weight: $medium;
+  color: $black;
+  text-decoration: none;
+  line-height: 1.75;
+  transition: opacity 0.3s;
+}
+
+.p-footer__nav-list a:hover {
+  opacity: 0.7;
+}
+
+.p-footer__service {
+  flex: 1;
+  width: 100%;
+  max-width: calc(100% - rem(463));
+  padding: rem(76) rem(101) rem(80) rem(128);
+
+  @include mq(md) {
+    max-width: 100%;
+    padding: rem(0) rem(28) rem(40);
+  }
+}
+
+.p-footer__service-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: rem(20);
+
+  @include mq(md) {
+    flex-direction: column;
+    align-items: center;
+    gap: rem(0);
+  }
+}
+
+.p-footer__service-en {
+  display: block;
+  font-family: $second-font-family;
+  font-size: rem(64);
+  font-weight: $bold;
+  color: $bg-gray-light;
+  line-height: 1.21;
+  text-shadow: 4px 2px 3px rgba(0, 0, 0, 0.25);
+
+  @include mq(md) {
+    font-size: rem(54);
+  }
+}
+
+.p-footer__service-title {
+  font-family: $second-font-family;
+  font-size: rem(14);
+  font-weight: $bold;
+  color: $gold;
+  margin-bottom: rem(12);
+  text-align: left;
+
+  @include mq(md) {
+    font-size: rem(12);
+    margin-bottom: rem(0);
+    margin-top: rem(-26);
+    text-align: center;
+  }
+}
+
+.p-footer__clinics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(15) rem(22);
+  margin-top: rem(28);
+  margin-right: auto;
+  margin-left: auto;
+  width: 100%;
+  max-width: rem(740);
+
+  @include mq(md) {
+    flex-direction: column;
+    gap: rem(13);
+    max-width: 100%;
+    margin-top: rem(20);
+  }
+}
+
+.p-footer__clinic {
+  display: block;
+  position: relative;
+  width: calc(50% - rem(11));
+  max-width: rem(359);
+  aspect-ratio: 359 / 197;
+  overflow: hidden;
+  text-decoration: none;
+  transition: opacity 0.3s;
+
+  @include mq(md) {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 321 / 121;
+  }
+}
+
+.p-footer__clinic:hover {
+  opacity: 0.85;
+}
+
+.p-footer__clinic-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.p-footer__clinic-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 359 / 197;
+
+  @include mq(md) {
+    aspect-ratio: 321 / 121;
+  }
+}
+
+.p-footer__clinic-img::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(36, 36, 36, 0.5);
+}
+
+.p-footer__clinic-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+  z-index: 1;
+}
+
+.p-footer__clinic-name {
+  font-family: $third-font-family;
+  font-size: rem(12);
+  font-weight: $bold;
+  color: $white;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.p-footer__divider {
+  width: 100%;
+  height: rem(2);
+  background-color: $white;
+  margin-top: rem(59);
+
+  @include mq(md) {
+    max-width: 100%;
+    height: rem(1);
+    margin-top: rem(37);
+  }
+}
+
+.p-footer__external {
+  margin-top: rem(59);
+
+  @include mq(md) {
+    margin-top: rem(37);
+    padding: 0 rem(13);
+  }
+}
+
+.p-footer__external-clinics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: rem(20) rem(31);
+  max-width: rem(747);
+  margin-right: auto;
+  margin-left: auto;
+
+  @include mq(md) {
+    flex-direction: column;
+    gap: rem(12);
+    max-width: 100%;
+  }
+}
+
+.p-footer__external-clinic {
+  display: block;
+  width: calc(50% - rem(16));
+  max-width: rem(358);
+  overflow: hidden;
+  border-radius: 0;
+
+  @include mq(md) {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.p-footer__external-clinic:nth-child(3) {
+  @include mq(md) {
+    order: 4;
+  }
+}
+
+.p-footer__external-clinic:nth-child(4) {
+  @include mq(md) {
+    order: 3;
+  }
+}
+
+.p-footer__external-clinic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-footer__copyright {
+  position: relative;
+  background-color: $gold;
+  height: rem(40);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+
+  @include mq(md) {
+    height: rem(24);
+  }
+}
+
+.p-footer__copyright small {
+  font-family: $base-font-family;
+  font-size: rem(12);
+  font-weight: $bold;
+  color: $white;
+}

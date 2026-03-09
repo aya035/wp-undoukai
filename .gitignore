@@ -1,0 +1,13 @@
+.vscode/
+src/node_modules/
+package-lock.json
+.DS_Store
+dist/
+WordPressTheme/node_modules
+WordPressTheme/package-lock.json
+twentytwentyfive/
+twentytwentyfour/
+twentytwentythree/
+
+# Source images (uncompressed - use gulp build to output compressed)
+src/images/

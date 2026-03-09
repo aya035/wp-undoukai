@@ -1,0 +1,277 @@
+@use "global" as *;
+
+.p-news {
+  position: relative;
+  padding: rem(27) 0 rem(85);
+  background-color: rgba($white, 0.5);
+  overflow: hidden;
+
+  @include mq(md) {
+    padding: rem(29) 0 rem(40);
+  }
+}
+
+.p-news__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.p-news__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-news__bg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba($white, 0.5);
+}
+
+.p-news__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: rem(95);
+  align-items: flex-start;
+
+  @include mq(md) {
+    flex-direction: column;
+    gap: rem(24);
+    align-items: center;
+  }
+}
+
+.p-news__head {
+  flex: 0 0 rem(426);
+
+  @include mq(md) {
+    flex: none;
+    text-align: center;
+    width: 100%;
+  }
+}
+
+.p-news__en {
+  display: block;
+  font-family: $second-font-family;
+  font-size: rem(150);
+  font-weight: $bold;
+  color: $white;
+  line-height: 1.21;
+
+  @include mq(md) {
+    font-size: rem(64);
+  }
+}
+
+.p-news__label {
+  display: block;
+  font-family: $second-font-family;
+  font-size: rem(14);
+  font-weight: $bold;
+  color: $gold;
+  margin-top: rem(-63);
+  text-align: center;
+
+  @include mq(md) {
+    font-size: rem(12);
+    margin-top: rem(-30);
+  }
+}
+
+.p-news__divider {
+  display: block;
+  width: rem(48);
+  height: rem(1);
+  background-color: #333333;
+  margin-top: rem(40);
+  margin-right: auto;
+  margin-left: auto;
+
+  @include mq(md) {
+    margin: rem(20) auto 0;
+  }
+}
+
+.p-news__lead {
+  font-family: $base-font-family;
+  font-size: rem(21);
+  font-weight: $medium;
+  color: $gold;
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+  margin-top: rem(47);
+
+  @include mq(md) {
+    font-size: rem(18);
+    line-height: 1.56;
+    margin-top: rem(11);
+    text-align: center;
+  }
+}
+
+.p-news__btn {
+  margin-top: rem(48);
+
+  @include mq(md) {
+    display: none;
+  }
+}
+
+.p-news__btn--sp {
+  display: none;
+
+  @include mq(md) {
+    display: block;
+    margin-top: rem(24);
+    text-align: center;
+  }
+}
+
+.p-news__btn a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(8);
+  width: rem(416);
+  height: rem(60);
+  padding: 0 rem(20);
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $gold;
+  background-color: $white;
+  border: rem(2) solid $gold;
+  border-radius: rem(100);
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+
+  @include mq(md) {
+    width: rem(352);
+    height: rem(48);
+  }
+}
+
+.p-news__btn a:hover {
+  background-color: $gold;
+  color: $white;
+}
+
+.p-news__btn a:hover .p-about__btn-arrow::before,
+.p-news__btn a:hover .p-about__btn-arrow::after {
+  background-color: $white;
+  border-color: $white;
+}
+
+.p-news__list {
+  flex: 1;
+  max-width: rem(683);
+  padding-top: rem(103);
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+
+  @include mq(md) {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 0;
+    margin-top: rem(10);
+    gap: 0;
+  }
+}
+
+.p-news__item {
+  display: block;
+  text-decoration: none;
+  color: $black;
+  padding-bottom: rem(14);
+  border-bottom: rem(1) solid $line-gray;
+  transition: opacity 0.3s;
+
+  @include mq(md) {
+    padding-bottom: rem(8);
+  }
+}
+
+.p-news__item:hover {
+  opacity: 0.7;
+}
+
+.p-news__item-meta {
+  display: flex;
+  align-items: center;
+  gap: rem(12);
+}
+
+.p-news__item-date {
+  font-family: $base-font-family;
+  font-size: rem(16);
+  font-weight: $medium;
+  color: #333333;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(12);
+  }
+}
+
+.p-news__item-cat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $base-font-family;
+  font-size: rem(16);
+  font-weight: $medium;
+  color: $white;
+  min-width: rem(95);
+  height: rem(26);
+  padding: 0 rem(12);
+  border-radius: rem(3);
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(12);
+    min-width: rem(65);
+    height: rem(20);
+  }
+}
+
+.p-news__item-cat--info {
+  background-color: $accent-green;
+}
+
+.p-news__item-cat--recruit {
+  background-color: $gold;
+}
+
+.p-news__item-title {
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  line-height: 1.11;
+  color: #333333;
+  letter-spacing: 0.03em;
+  margin-top: rem(8);
+
+  @include mq(md) {
+    font-size: rem(14);
+    line-height: 1.54;
+    margin-top: rem(7);
+  }
+}
+
+.p-news__empty {
+  font-size: rem(14);
+  color: $black;
+  text-align: center;
+  padding: rem(40) 0;
+}

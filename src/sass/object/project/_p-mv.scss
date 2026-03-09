@@ -1,0 +1,263 @@
+@use "global" as *;
+
+.p-mv {
+  position: relative;
+  padding-top: rem(70);
+  overflow: hidden;
+  z-index: 1;
+
+  @include mq(md) {
+    padding-top: rem(40);
+  }
+}
+
+.p-mv::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: rem(610);
+  background: linear-gradient(180deg, $white 0%, #f5efea 53.37%, #f5eaf3 100%);
+  z-index: 0;
+
+  @include mq(md) {
+    height: rem(402);
+  }
+}
+
+.p-mv__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.p-mv__content {
+  position: absolute;
+  left: rem(42);
+  z-index: 10;
+
+  @include mq(md) {
+    left: rem(4);
+    bottom: rem(51);
+  }
+}
+
+.p-mv__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.p-mv__title-line {
+  position: relative;
+  display: inline-block;
+  padding-left: rem(10);
+  font-family: $third-font-family;
+  font-size: rem(54);
+  font-weight: $medium;
+  line-height: 1.5;
+  color: $navy;
+  text-shadow: 1px 2px 2px rgba($black, 0.25);
+
+  @include mq(md) {
+    font-size: rem(30);
+    padding-left: rem(8);
+    line-height: 1.3;
+  }
+}
+
+.p-mv__title-line::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: calc(100% - rem(13));
+  height: rem(74);
+  background-color: $white;
+  z-index: -1;
+
+  @include mq(md) {
+    width: calc(100% - rem(4));
+    height: rem(37);
+    top: 54%;
+  }
+}
+
+.p-mv__text {
+  padding-left: rem(10);
+  margin-top: rem(20);
+  font-family: $third-font-family;
+  font-size: rem(24);
+  font-weight: $bold;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: $black;
+  text-shadow: 1px 1px 3px rgba($white, 1);
+
+  @include mq(md) {
+    margin-top: rem(8);
+    padding-left: rem(6);
+    font-size: rem(16);
+    line-height: 1.39;
+  }
+}
+
+.p-mv__slider {
+  position: relative;
+  margin-left: rem(273);
+  overflow: hidden;
+
+  @include mq(md) {
+    margin-left: rem(12);
+  }
+}
+
+.p-mv__slider-track {
+  display: flex;
+  gap: rem(34);
+  width: max-content;
+  animation: slider-scroll 30s linear infinite;
+
+  @include mq(md) {
+    gap: rem(6);
+  }
+}
+
+@keyframes slider-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-25%);
+  }
+}
+
+.p-mv__slide {
+  flex-shrink: 0;
+  width: rem(1011);
+  height: rem(600);
+  border-radius: 0;
+  overflow: hidden;
+
+  @include mq(md) {
+    width: rem(328);
+    height: rem(400);
+  }
+}
+
+.p-mv__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.p-mv__cta {
+  position: absolute;
+  right: rem(60);
+  bottom: rem(40);
+  z-index: 10;
+  width: rem(153);
+  height: rem(153);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: $gold;
+  border-radius: 50%;
+  text-decoration: none;
+  color: $white;
+  transition: transform 0.3s;
+
+  @include mq(md) {
+    width: rem(100);
+    height: rem(100);
+    right: rem(15);
+    bottom: rem(20);
+  }
+}
+
+.p-mv__cta:hover {
+  transform: scale(1.05);
+}
+
+.p-mv__cta-ja {
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+
+  @include mq(md) {
+    font-size: rem(12);
+  }
+}
+
+.p-mv__cta-en {
+  margin-top: rem(5);
+  font-family: $second-font-family;
+  font-size: rem(14);
+  font-weight: $normal;
+  letter-spacing: 0.05em;
+
+  @include mq(md) {
+    font-size: rem(10);
+  }
+}
+
+.p-mv__scroll {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: rem(10);
+  margin-top: rem(-32);
+  position: relative;
+  z-index: 10;
+
+  @include mq(md) {
+    margin-top: rem(-32);
+  }
+}
+
+.p-mv__scroll-text {
+  font-family: $third-font-family;
+  font-size: rem(12);
+  font-weight: $regular;
+  color: $black;
+  writing-mode: vertical-rl;
+}
+
+.p-mv__scroll-line {
+  position: relative;
+  width: rem(1);
+  height: rem(71);
+  background-color: #d1d1d1;
+  overflow: hidden;
+
+  @include mq(md) {
+    height: rem(50);
+  }
+}
+
+.p-mv__scroll-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: $black;
+  animation: scroll-line 1.5s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
