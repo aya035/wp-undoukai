@@ -1783,9 +1783,9 @@ select::-ms-expand {
 }
 
 .p-service__slider-thumbs-track {
-	animation: thumbs-scroll 20s linear infinite;
 	display: flex;
 	gap: 0.6875rem;
+	transition: transform 0.5s ease;
 	width: -moz-max-content;
 	width: max-content;
 }
@@ -2494,7 +2494,6 @@ a:hover {
 }
 
 .p-service__slider-thumbs-track {
-	animation: thumbs-scroll-sp 16s linear infinite;
 	gap: 0.5rem;
 }
 
@@ -2587,18 +2586,6 @@ html {
 }
 
 @keyframes thumbs-scroll {
-
-0% {
-	transform: translateX(0);
-}
-
-100% {
-	transform: translateX(-572px);
-}
-
-}
-
-@keyframes thumbs-scroll-sp {
 
 0% {
 	transform: translateX(0);

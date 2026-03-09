@@ -93,7 +93,7 @@
         </div>
 
         <div class="p-service__info">
-          <h2 class="p-service__title">各クリニックでは、地域の医療ニーズ<br class="u-mobile">に<br class="u-desktop">応じた診療体制を整えています</h2>
+          <h2 class="p-service__title">各クリニックでは、地域の医療ニーズ<br class="u-mobile">に応じた診療体制を整えています</h2>
           <span class="p-service__divider"></span>
           <p class="p-service__text">一般社団法人 雲動会は、法人運営クリニックおよび関係のある医療機関と連携し、地域のニーズに応じた医療体制づくりを行っています。</p>
         </div>
@@ -134,7 +134,20 @@
                 <button type="button" class="p-service__slider-thumb" data-index="3">
                   <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service04.webp" alt="">
                 </button>
-                <!-- 無限ループ用に複製 -->
+                <!-- 無限ループ用に複製1 -->
+                <button type="button" class="p-service__slider-thumb" data-index="0">
+                  <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service01.jpg" alt="">
+                </button>
+                <button type="button" class="p-service__slider-thumb" data-index="1">
+                  <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service02.webp" alt="">
+                </button>
+                <button type="button" class="p-service__slider-thumb" data-index="2">
+                  <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service03.jpg" alt="">
+                </button>
+                <button type="button" class="p-service__slider-thumb" data-index="3">
+                  <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service04.webp" alt="">
+                </button>
+                <!-- 無限ループ用に複製2 -->
                 <button type="button" class="p-service__slider-thumb" data-index="0">
                   <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service01.jpg" alt="">
                 </button>

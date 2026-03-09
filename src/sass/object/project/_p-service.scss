@@ -175,24 +175,14 @@
   display: flex;
   gap: rem(11);
   width: max-content;
-  animation: thumbs-scroll 20s linear infinite;
+  transition: transform 0.5s ease;
 
   @include mq(md) {
     gap: rem(8);
-    animation: thumbs-scroll-sp 16s linear infinite;
   }
 }
 
 @keyframes thumbs-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-572px);
-  }
-}
-
-@keyframes thumbs-scroll-sp {
   0% {
     transform: translateX(0);
   }
