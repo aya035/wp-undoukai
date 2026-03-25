@@ -244,8 +244,10 @@
   color: $white;
 }
 
-.p-recruit__btn a:hover .p-about__btn-arrow::before,
-.p-recruit__btn a:hover .p-about__btn-arrow::after {
+.p-recruit__btn a:hover .p-about__btn-arrow::before {
   background-color: $white;
+}
+
+.p-recruit__btn a:hover .p-about__btn-arrow::after {
   border-color: $white;
 }

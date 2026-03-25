@@ -197,7 +197,6 @@
   height: rem(104);
   padding: 0;
   border: none;
-  border-radius: rem(4);
   overflow: hidden;
   cursor: pointer;
 
@@ -344,8 +343,10 @@
   color: $white;
 }
 
-.p-service__btn a:hover .p-about__btn-arrow::before,
-.p-service__btn a:hover .p-about__btn-arrow::after {
+.p-service__btn a:hover .p-about__btn-arrow::before {
   background-color: $white;
+}
+
+.p-service__btn a:hover .p-about__btn-arrow::after {
   border-color: $white;
 }

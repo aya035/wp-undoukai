@@ -1,0 +1,266 @@
+@use "../../global" as *;
+
+// ==============================================
+// Service Page (各院の紹介ページ)
+// ==============================================
+
+.p-service-page {
+  // Clinic Section
+  &__clinic {
+    padding: 80px 0 100px;
+    background-color: $white;
+
+    @include mq("md") {
+      padding: 50px 0 60px;
+    }
+  }
+
+  &__clinic-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $padding-pc;
+
+    @include mq("md") {
+      padding: 0 $padding-sp;
+    }
+  }
+
+  &__clinic-header {
+    text-align: center;
+    margin-bottom: 20px;
+
+    @include mq("md") {
+      margin-bottom: 16px;
+    }
+  }
+
+  &__clinic-en {
+    display: block;
+    font-family: $second-font-family;
+    font-size: 150px;
+    font-weight: $bold;
+    color: #f2f2f2;
+    line-height: 1;
+
+    @include mq("md") {
+      font-size: 56px;
+    }
+  }
+
+  &__clinic-ja {
+    display: block;
+    font-size: 14px;
+    font-weight: $bold;
+    color: $gold;
+    margin-top: -30px;
+    letter-spacing: 0.1em;
+
+    @include mq("md") {
+      font-size: 12px;
+      margin-top: -10px;
+    }
+  }
+
+  &__clinic-desc {
+    text-align: center;
+    font-size: 21px;
+    font-weight: $medium;
+    line-height: 1.76;
+    color: $black;
+    margin-bottom: 60px;
+    letter-spacing: 0.03em;
+
+    @include mq("md") {
+      font-size: 18px;
+      line-height: 1.48;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+  }
+
+  // Clinic Cards - 2 column grid on PC
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 40px;
+
+    @include mq("md") {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card-image {
+    width: 100%;
+    aspect-ratio: 580 / 309;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+
+    @include mq("md") {
+      aspect-ratio: 352 / 210;
+      margin-bottom: 12px;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__card-body {
+    flex: 1;
+  }
+
+  &__card-title {
+    font-size: 24px;
+    font-weight: $bold;
+    color: $black;
+    margin-bottom: 12px;
+    line-height: 1.76;
+    letter-spacing: 0.03em;
+
+    @include mq("md") {
+      font-size: 18px;
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+  }
+
+  // タイトル下の装飾線
+  &__card-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: $gold;
+    margin-bottom: 16px;
+
+    @include mq("md") {
+      margin-bottom: 12px;
+    }
+  }
+
+  &__card-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid $gold;
+
+    tr {
+      border-bottom: 1px solid $gold;
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    th,
+    td {
+      padding: 13.5px 16px;
+      font-size: 16px;
+      line-height: 1.2;
+      vertical-align: top;
+      border-right: 1px solid $gold;
+
+      @include mq("md") {
+        font-size: 14px;
+        padding: 13.5px 12px;
+      }
+    }
+
+    th {
+      width: 149px;
+      font-weight: $bold;
+      color: $white;
+      background-color: $gold;
+      text-align: center;
+      border-right: 1px solid #b3b3b3;
+
+      @include mq("md") {
+        width: 60px;
+        font-size: 14px;
+      }
+    }
+
+    td {
+      font-weight: $normal;
+      color: $black;
+      background-color: $white;
+      border-right: none;
+    }
+  }
+
+  // 公式HP欄のロゴ + 矢印ボタン
+  &__card-hp {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__card-logo {
+    display: inline-block;
+
+    img {
+      max-width: 137px;
+      height: auto;
+
+      @include mq("md") {
+        max-width: 107px;
+      }
+    }
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  // 丸ポッチ（公式HPロゴの右側に配置）
+  &__card-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 13px;
+    height: 13px;
+    background-color: $gold;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    @include mq("md") {
+      width: 16px;
+      height: 16px;
+    }
+
+    &::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 4px solid $white;
+      border-top: 2.5px solid transparent;
+      border-bottom: 2.5px solid transparent;
+      margin-left: 1px;
+
+      @include mq("md") {
+        border-left: 5px solid $white;
+        border-top: 3px solid transparent;
+        border-bottom: 3px solid transparent;
+      }
+    }
+  }
+}
+
+// CTAボタン（p-about__btnを使用）のServiceページ用余白
+.p-service-page + .p-about__btn,
+.p-service-page__clinic + .p-about__btn {
+  padding: 60px 0 80px;
+
+  @include mq("md") {
+    padding: 40px 0 60px;
+  }
+}

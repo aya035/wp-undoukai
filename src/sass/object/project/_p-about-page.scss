@@ -1,0 +1,901 @@
+@use "global" as *;
+
+// ==========================================
+// About Page Styles
+// ==========================================
+
+.p-about-page {
+  overflow: hidden;
+}
+
+// ==========================================
+// Hero Section
+// ==========================================
+.p-about-page__hero {
+  position: relative;
+  height: rem(302);
+  overflow: hidden;
+
+  @include mq(md) {
+    height: rem(120);
+  }
+}
+
+.p-about-page__hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 1) 0%,
+      rgba(255, 255, 255, 1) 87%,
+      rgba(255, 255, 255, 1) 100%
+    );
+    opacity: 0.3;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.p-about-page__hero-content {
+  position: absolute;
+  top: rem(151);
+  left: rem(117);
+  z-index: 1;
+
+  @include mq(md) {
+    top: rem(45);
+    left: rem(13);
+  }
+}
+
+.p-about-page__hero-title {
+  font-family: $second-font-family;
+  font-size: rem(42);
+  font-weight: $medium;
+  color: $black;
+  text-shadow: 2px 1px 4px rgba(0, 0, 0, 0.25);
+  line-height: 1.21;
+
+  @include mq(md) {
+    font-size: rem(32);
+  }
+}
+
+.p-about-page__hero-subtitle {
+  display: block;
+  margin-top: rem(-20);
+  font-family: $second-font-family;
+  font-size: rem(14);
+  font-weight: $bold;
+  color: $gold;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+
+  @include mq(md) {
+    margin-top: rem(-16);
+    font-size: rem(12);
+  }
+}
+
+// ==========================================
+// Philosophy Section
+// ==========================================
+.p-about-page__philosophy {
+  position: relative;
+  padding: rem(144) 0 0;
+
+  @include mq(md) {
+    padding: rem(38) 0 0;
+  }
+}
+
+.p-about-page__philosophy-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.p-about-page__philosophy-overlay {
+  position: absolute;
+  top: rem(144);
+  left: rem(60);
+  right: rem(60);
+  height: rem(2026);
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 1;
+
+  @include mq(md) {
+    top: rem(38);
+    left: rem(12);
+    right: rem(12);
+    height: rem(1585);
+  }
+}
+
+.p-about-page__philosophy-inner {
+  position: relative;
+  z-index: 2;
+  max-width: rem(1200);
+  margin: 0 auto;
+  padding: 0 rem(25);
+
+  @include mq(md) {
+    padding: 0 rem(12);
+  }
+}
+
+.p-about-page__philosophy-item {
+  position: relative;
+  text-align: center;
+  padding: rem(60) 0;
+
+  @include mq(md) {
+    padding: rem(30) 0;
+  }
+}
+
+.p-about-page__philosophy-bg-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: $second-font-family;
+  font-size: rem(150);
+  font-weight: $bold;
+  color: #f2f2f2;
+  line-height: 1.21;
+  z-index: 0;
+  pointer-events: none;
+
+  @include mq(md) {
+    font-size: rem(56);
+  }
+}
+
+.p-about-page__philosophy-label {
+  display: block;
+  font-family: $base-font-family;
+  font-size: rem(24);
+  font-weight: $bold;
+  color: $gold;
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-about-page__philosophy-title {
+  font-family: $second-font-family;
+  font-size: rem(60);
+  font-weight: $bold;
+  color: $gold;
+  line-height: 1.21;
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    font-size: rem(32);
+  }
+}
+
+.p-about-page__philosophy-heading {
+  margin-top: rem(20);
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $bold;
+  color: $gold;
+  line-height: 1.56;
+  letter-spacing: 0.03em;
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-about-page__philosophy-text {
+  margin-top: rem(20);
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.84;
+  letter-spacing: 0.03em;
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    font-size: rem(16);
+    text-align: left;
+    padding: 0 rem(12);
+  }
+}
+
+.p-about-page__philosophy-divider {
+  display: block;
+  width: rem(660);
+  height: rem(1);
+  margin: 0 auto;
+  background-color: #cbcbcb;
+
+  @include mq(md) {
+    width: rem(333);
+  }
+}
+
+// ==========================================
+// Promise Box
+// ==========================================
+.p-about-page__promise-box {
+  max-width: rem(958);
+  margin: rem(30) auto 0;
+  padding: rem(23) rem(170) rem(45);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: rem(12);
+  box-shadow: 2px 2px 4px rgba(51, 51, 51, 0.25);
+  text-align: left;
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    padding: rem(14) rem(18) rem(30);
+    margin: rem(20) rem(12) 0;
+  }
+}
+
+.p-about-page__promise-title {
+  font-family: $second-font-family;
+  font-size: rem(21);
+  font-weight: $bold;
+  color: $gold;
+  text-align: center;
+  line-height: 1.21;
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-about-page__promise-list {
+  margin-top: rem(30);
+
+  @include mq(md) {
+    margin-top: rem(20);
+  }
+}
+
+.p-about-page__promise-item {
+  display: flex;
+  gap: rem(20);
+  margin-top: rem(15);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  @include mq(md) {
+    gap: rem(10);
+    margin-top: rem(12);
+  }
+}
+
+.p-about-page__promise-num {
+  flex-shrink: 0;
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.84;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(14);
+  }
+}
+
+.p-about-page__promise-content {
+  flex: 1;
+}
+
+.p-about-page__promise-heading {
+  display: block;
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.84;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(14);
+  }
+}
+
+.p-about-page__promise-desc {
+  display: block;
+  margin-top: rem(4);
+  padding-left: rem(20);
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.84;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(14);
+    padding-left: rem(12);
+  }
+}
+
+// ==========================================
+// History Section
+// ==========================================
+.p-about-page__history {
+  position: relative;
+  padding: rem(80) 0;
+  margin-top: rem(60);
+
+  @include mq(md) {
+    padding: rem(40) 0;
+    margin-top: rem(40);
+  }
+}
+
+.p-about-page__history-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #d9d9d9;
+  z-index: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+  }
+}
+
+.p-about-page__history-inner {
+  position: relative;
+  z-index: 1;
+  max-width: rem(1200);
+  margin: 0 auto;
+  padding: 0 rem(25);
+
+  @include mq(md) {
+    padding: 0 rem(12);
+  }
+}
+
+.p-about-page__history-bg-text {
+  position: absolute;
+  top: rem(38);
+  left: rem(30);
+  font-family: $second-font-family;
+  font-size: rem(150);
+  font-weight: $bold;
+  color: #f2f2f2;
+  line-height: 1.21;
+  z-index: 0;
+  pointer-events: none;
+
+  @include mq(md) {
+    font-size: rem(56);
+    top: 0;
+    left: rem(5);
+  }
+}
+
+.p-about-page__history-title {
+  font-family: $second-font-family;
+  font-size: rem(60);
+  font-weight: $bold;
+  color: $white;
+  line-height: 1.21;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    font-size: rem(32);
+    text-align: left;
+    padding-left: rem(55);
+  }
+}
+
+.p-about-page__history-list {
+  margin-top: rem(40);
+  margin-left: auto;
+  max-width: rem(544);
+  position: relative;
+  z-index: 1;
+
+  @include mq(md) {
+    margin-top: rem(55);
+    max-width: 100%;
+  }
+}
+
+.p-about-page__history-item {
+  display: flex;
+  gap: rem(20);
+  margin-top: rem(10);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  @include mq(md) {
+    flex-wrap: wrap;
+    gap: rem(8);
+    margin-top: rem(8);
+  }
+}
+
+.p-about-page__history-date {
+  flex-shrink: 0;
+  width: rem(120);
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $black;
+  line-height: 2.21;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    width: 100%;
+    font-size: rem(16);
+  }
+}
+
+.p-about-page__history-content {
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $black;
+  line-height: 2.21;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(16);
+    padding-left: rem(100);
+  }
+}
+
+// ==========================================
+// Greeting Section
+// ==========================================
+.p-about-page__greeting {
+  padding: rem(115) 0 rem(80);
+  background: linear-gradient(
+    180deg,
+    rgba(250, 250, 250, 1) 0%,
+    rgba(250, 250, 250, 1) 50%,
+    rgba(250, 250, 250, 1) 100%
+  );
+  box-shadow: 0 rem(2) rem(4) rgba(0, 0, 0, 0.25);
+
+  @include mq(md) {
+    padding: rem(40) 0 rem(40);
+    box-shadow: 0 rem(1) rem(4) rgba(0, 0, 0, 0.25);
+  }
+}
+
+.p-about-page__greeting-inner {
+  max-width: rem(1200);
+  margin: 0 auto;
+  padding: 0 rem(25);
+
+  @include mq(md) {
+    padding: 0 rem(12);
+  }
+}
+
+.p-about-page__greeting-title {
+  font-family: $second-font-family;
+  font-size: rem(60);
+  font-weight: $bold;
+  color: $gold;
+  text-align: center;
+  line-height: 1.21;
+
+  @include mq(md) {
+    font-size: rem(32);
+  }
+}
+
+.p-about-page__greeting-content {
+  display: flex;
+  align-items: flex-start;
+  gap: rem(80);
+  margin-top: rem(60);
+
+  @include mq(md) {
+    flex-direction: column;
+    gap: rem(30);
+    margin-top: rem(30);
+  }
+}
+
+.p-about-page__greeting-image {
+  flex-shrink: 0;
+  width: rem(467);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: rem(16);
+    left: rem(-12);
+    width: 100%;
+    height: 100%;
+    background: #95aabb;
+    z-index: 0;
+  }
+
+  img {
+    position: relative;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+  }
+
+  @include mq(md) {
+    width: rem(288);
+    margin: 0 auto;
+
+    &::before {
+      top: rem(10);
+      left: rem(-8);
+    }
+  }
+}
+
+.p-about-page__greeting-body {
+  flex: 1;
+}
+
+.p-about-page__greeting-lead {
+  margin-bottom: rem(30);
+
+  @include mq(md) {
+    margin-bottom: rem(20);
+  }
+}
+
+.p-about-page__greeting-intro {
+  font-family: $base-font-family;
+  font-size: rem(21);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(21);
+  }
+}
+
+.p-about-page__greeting-name {
+  margin-top: rem(12);
+  font-family: $base-font-family;
+  font-size: rem(21);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+
+  span {
+    display: inline-block;
+    margin-left: rem(8);
+    font-family: $second-font-family;
+    font-size: rem(14);
+    color: $black;
+  }
+
+  @include mq(md) {
+    font-size: rem(21);
+  }
+}
+
+.p-about-page__greeting-text {
+  font-family: $base-font-family;
+  font-size: rem(21);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+
+  & + & {
+    margin-top: rem(20);
+  }
+
+  @include mq(md) {
+    font-size: rem(21);
+  }
+}
+
+.p-about-page__greeting-info {
+  margin-top: rem(80);
+
+  @include mq(md) {
+    margin-top: rem(40);
+  }
+}
+
+.p-about-page__greeting-info-row {
+  display: flex;
+  gap: rem(57);
+  margin-top: rem(17);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  @include mq(md) {
+    flex-direction: column;
+    gap: rem(12);
+    margin-top: rem(12);
+  }
+}
+
+.p-about-page__greeting-info-item {
+  flex: 1;
+  padding: rem(27) rem(30);
+  background-color: #f0f3f7;
+  border-radius: rem(4);
+
+  @include mq(md) {
+    padding: rem(22) rem(18);
+  }
+}
+
+.p-about-page__greeting-info-title {
+  font-family: $base-font-family;
+  font-size: rem(21);
+  font-weight: $medium;
+  color: $black;
+  line-height: 1.76;
+  letter-spacing: 0.03em;
+
+  @include mq(md) {
+    font-size: rem(18);
+  }
+}
+
+.p-about-page__greeting-info-list {
+  margin-top: rem(12);
+
+  li {
+    font-family: $base-font-family;
+    font-size: rem(21);
+    font-weight: $medium;
+    color: $black;
+    line-height: 1.76;
+    letter-spacing: 0.03em;
+
+    & + li {
+      margin-top: rem(8);
+    }
+
+    @include mq(md) {
+      font-size: rem(18);
+    }
+  }
+
+  &--societies {
+    columns: 2;
+    column-gap: rem(40);
+
+    @include mq(md) {
+      columns: 1;
+    }
+  }
+}
+
+// ==========================================
+// Company Section
+// ==========================================
+.p-about-page__company {
+  padding: rem(114) 0 rem(80);
+  background-color: #f3f3f3;
+
+  @include mq(md) {
+    padding: rem(30) 0 rem(24);
+  }
+}
+
+.p-about-page__company-inner {
+  max-width: rem(1200);
+  margin: 0 auto;
+  padding: 0 rem(25);
+
+  @include mq(md) {
+    padding: 0 rem(12);
+  }
+}
+
+.p-about-page__company-title {
+  font-family: $second-font-family;
+  font-size: rem(60);
+  font-weight: $bold;
+  color: $gold;
+  text-align: center;
+  line-height: 1.21;
+
+  @include mq(md) {
+    font-size: rem(32);
+  }
+}
+
+.p-about-page__company-table {
+  width: 100%;
+  max-width: rem(1199);
+  margin: rem(50) auto 0;
+  border-collapse: collapse;
+
+  @include mq(md) {
+    margin-top: rem(16);
+  }
+
+  tr {
+    border-bottom: rem(1) solid #c6c6c6;
+
+    &:first-child {
+      border-top: rem(1) solid #c6c6c6;
+    }
+  }
+
+  th,
+  td {
+    padding: rem(23) rem(20);
+    font-family: $base-font-family;
+    font-weight: $medium;
+    line-height: 1.76;
+    letter-spacing: 0.03em;
+    vertical-align: top;
+    text-align: left;
+
+    @include mq(md) {
+      display: block;
+      padding: rem(8) rem(8);
+    }
+  }
+
+  th {
+    width: rem(370);
+    font-size: rem(21);
+    color: $white;
+    background-color: transparent;
+
+    @include mq(md) {
+      width: 100%;
+      font-size: rem(18);
+      padding-bottom: 0;
+    }
+  }
+
+  td {
+    font-size: rem(18);
+    color: $black;
+
+    @include mq(md) {
+      font-size: rem(16);
+      padding-left: rem(100);
+    }
+  }
+}
+
+// ==========================================
+// CTA Button
+// ==========================================
+.p-about-page__cta {
+  padding: rem(48) 0;
+  text-align: center;
+  background-color: #f3f3f3;
+
+  @include mq(md) {
+    padding: rem(24) rem(12);
+  }
+}
+
+.p-about-page__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: rem(8);
+  width: rem(416);
+  height: rem(60);
+  padding: 0 rem(20);
+  font-family: $base-font-family;
+  font-size: rem(18);
+  font-weight: $medium;
+  color: $gold;
+  background-color: $white;
+  border: rem(2) solid $gold;
+  border-radius: rem(100);
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+
+  &:hover {
+    background-color: $gold;
+    color: $white;
+
+    .p-about-page__cta-arrow::before {
+      background-color: $white;
+    }
+
+    .p-about-page__cta-arrow::after {
+      border-color: $white;
+    }
+  }
+
+  @include mq(md) {
+    width: 100%;
+    height: rem(40);
+  }
+}
+
+.p-about-page__cta-arrow {
+  display: block;
+  width: rem(44);
+  height: rem(3);
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: rem(1);
+    background-color: $gold;
+    transform: translateY(-50%);
+    transition: background-color 0.3s;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: rem(6);
+    height: rem(6);
+    border-top: rem(1) solid $gold;
+    transform: translateY(-50%) rotate(45deg);
+    transition: border-color 0.3s;
+  }
+}

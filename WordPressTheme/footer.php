@@ -50,7 +50,7 @@
         <div class="p-footer__clinics">
           <a href="#" class="p-footer__clinic" target="_blank" rel="noopener noreferrer">
             <div class="p-footer__clinic-img">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/clinic/ganka-keisei.jpg" alt="あおぞらクリニック眼科形成外科">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/ganka-keisei.jpg" alt="あおぞらクリニック眼科形成外科">
             </div>
             <div class="p-footer__clinic-body">
               <p class="p-footer__clinic-name">あおぞらクリニック<br>眼科 形成外科</p>
@@ -58,7 +58,7 @@
           </a>
           <a href="#" class="p-footer__clinic" target="_blank" rel="noopener noreferrer">
             <div class="p-footer__clinic-img">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/clinic/itabashi.webp" alt="板橋区役所前あおぞらクリニック整形外科">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/itabashi.webp" alt="板橋区役所前あおぞらクリニック整形外科">
             </div>
             <div class="p-footer__clinic-body">
               <p class="p-footer__clinic-name">板橋区役所前<br>あおぞらクリニック<br>整形外科</p>
@@ -66,7 +66,7 @@
           </a>
           <a href="#" class="p-footer__clinic" target="_blank" rel="noopener noreferrer">
             <div class="p-footer__clinic-img">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/clinic/shibuya.jpg" alt="渋谷あおぞらクリニック美容形成外科">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/shibuya.jpg" alt="渋谷あおぞらクリニック美容形成外科">
             </div>
             <div class="p-footer__clinic-body">
               <p class="p-footer__clinic-name">渋谷あおぞらクリニック<br>美容形成外科</p>
@@ -74,7 +74,7 @@
           </a>
           <a href="#" class="p-footer__clinic" target="_blank" rel="noopener noreferrer">
             <div class="p-footer__clinic-img">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/clinic/senkawa.webp" alt="千川あおぞらクリニック眼科">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/senkawa.webp" alt="千川あおぞらクリニック眼科">
             </div>
             <div class="p-footer__clinic-body">
               <p class="p-footer__clinic-name">千川あおぞらクリニック<br>眼科</p>

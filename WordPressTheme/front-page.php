@@ -14,28 +14,29 @@
         <div class="p-mv__slider">
           <div class="p-mv__slider-track">
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-main.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-01.jpg" alt="">
             </div>
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-sub.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-02.jpg" alt="">
             </div>
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-main.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-03.jpg" alt="">
             </div>
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-sub.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-04.jpg" alt="">
+            </div>
+            <!-- 無限ループ用に複製 -->
+            <div class="p-mv__slide">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-01.jpg" alt="">
             </div>
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-main.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-02.jpg" alt="">
             </div>
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-sub.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-03.jpg" alt="">
             </div>
             <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-main.jpg" alt="">
-            </div>
-            <div class="p-mv__slide">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-sub.jpg" alt="">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/mv-04.jpg" alt="">
             </div>
           </div>
         </div>
@@ -52,7 +53,7 @@
         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/about-bg.png" alt="">
       </div>
       <div class="p-about__inner l-inner">
-        <div class="p-about__head">
+        <div class="p-about__head js-fade-in">
           <span class="p-about__en">About</span>
           <span class="p-about__label">一般社団法人 雲動会について</span>
         </div>
@@ -60,7 +61,7 @@
         <h2 class="p-about__title">地域医療を支えるために、<br class="u-mobile">私たちが大切にしていること</h2>
         <span class="p-about__divider"></span>
 
-        <div class="p-about__box">
+        <div class="p-about__box js-fade-in">
           <p class="p-about__text">
             <strong>一般社団法人 雲動会は、</strong><br class="u-mobile">地域に暮らす方々が安心して日々を過ごせるよう、<br class="u-desktop">
             それぞれの専門性や地域性を尊重しながら、<br class="u-desktop">
@@ -87,18 +88,18 @@
         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/service-bg.jpg" alt="">
       </div>
       <div class="p-service__inner l-inner">
-        <div class="p-service__head">
+        <div class="p-service__head js-fade-in">
           <span class="p-service__en">Service</span>
           <span class="p-service__label">連携医療機関</span>
         </div>
 
         <div class="p-service__info">
-          <h2 class="p-service__title">各クリニックでは、地域の医療ニーズ<br class="u-mobile">に応じた診療体制を整えています</h2>
+          <h2 class="p-service__title">各クリニックでは、地域の医療ニーズに<br class="u-desktop">応じた診療体制を整えています</h2>
           <span class="p-service__divider"></span>
           <p class="p-service__text">一般社団法人 雲動会は、法人運営クリニックおよび関係のある医療機関と連携し、地域のニーズに応じた医療体制づくりを行っています。</p>
         </div>
 
-        <div class="p-service__content">
+        <div class="p-service__content js-fade-in">
           <div class="p-service__slider">
             <div class="p-service__slider-main">
               <div class="p-service__slider-main-track">
@@ -176,7 +177,7 @@
             </div>
           </div>
           <div class="p-service__body">
-            <h2 class="p-service__title">各クリニックでは、地域の医療ニーズに<br class="u-desktop">応じた診療体制を整えています</h2>
+            <h2 class="p-service__title">各クリニックでは、地域の医療ニーズ<br class="u-mobile">に応じた診療体制を整えています</h2>
             <span class="p-service__divider"></span>
             <p class="p-service__text">一般社団法人 雲動会は、法人運営クリニックおよび関係のある医療機関と連携し、地域のニーズに応じた医療体制づくりを行っています。</p>
             <div class="p-service__btn">
@@ -193,7 +194,7 @@
     <!-- Recruit -->
     <section class="p-recruit">
       <div class="p-recruit__inner l-inner">
-        <div class="p-recruit__head">
+        <div class="p-recruit__head js-fade-in">
           <span class="p-recruit__en">Recruit</span>
           <span class="p-recruit__label">採用情報</span>
         </div>
@@ -202,7 +203,7 @@
         <span class="p-recruit__divider"></span>
         <p class="p-recruit__text">法人運営クリニックを中心に、地域医療を支える医師・看護師・医療スタッフを募集しています。<br class="u-desktop">医療に真摯に向き合い、患者さま一人ひとりに誠実に向き合える方を歓迎します。</p>
 
-        <div class="p-recruit__clinics">
+        <div class="p-recruit__clinics js-fade-in">
           <a href="#" class="p-recruit__clinic">
             <span class="p-recruit__clinic-dot"></span>
             <span class="p-recruit__clinic-name">あおぞらクリニック<br class="u-desktop">（眼科 形成外科）</span>
@@ -244,7 +245,7 @@
         <img src="<?php echo get_template_directory_uri(); ?>/assets/images/common/news-bg.png" alt="">
       </div>
       <div class="p-news__inner l-inner">
-        <div class="p-news__head">
+        <div class="p-news__head js-fade-in">
           <span class="p-news__en">News</span>
           <span class="p-news__label">お知らせ</span>
           <p class="p-news__lead">診療に関するご案内や、<br>雲動会からのお知らせを掲載しています。</p>
@@ -257,7 +258,7 @@
           </div>
         </div>
 
-        <div class="p-news__list">
+        <div class="p-news__list js-fade-in">
           <?php
           $news_query = new WP_Query(array(
             'post_type' => 'post',
@@ -273,9 +274,24 @@
               $categories = get_the_category();
               if ($categories) :
                 $cat = $categories[0];
-                $cat_class = ($cat->slug === 'recruit') ? 'p-news__item-cat--recruit' : 'p-news__item-cat--info';
+                $cat_name = $cat->name;
+                $cat_slug = $cat->slug;
+                $cat_style = '';
+                $cat_class = '';
+
+                // Check by slug or name for known categories
+                if ($cat_slug === 'info' || $cat_slug === 'news' || $cat_name === 'お知らせ') {
+                  $cat_class = 'p-news__item-cat--info';
+                } elseif ($cat_slug === 'recruit' || $cat_name === '採用') {
+                  $cat_class = 'p-news__item-cat--recruit';
+                } else {
+                  // Generate consistent random color based on category name
+                  $hash = md5($cat_name);
+                  $hue = hexdec(substr($hash, 0, 2)) * 360 / 255;
+                  $cat_style = 'background-color: hsl(' . $hue . ', 50%, 55%);';
+                }
               ?>
-              <span class="p-news__item-cat <?php echo $cat_class; ?>"><?php echo esc_html($cat->name); ?></span>
+              <span class="p-news__item-cat <?php echo $cat_class; ?>" <?php if ($cat_style) echo 'style="' . esc_attr($cat_style) . '"'; ?>><?php echo esc_html($cat_name); ?></span>
               <?php endif; ?>
             </div>
             <p class="p-news__item-title"><?php the_title(); ?></p>
@@ -300,14 +316,14 @@
     <!-- Contact -->
     <section class="p-contact">
       <div class="p-contact__inner l-inner">
-        <div class="p-contact__head">
+        <div class="p-contact__head js-fade-in">
           <span class="p-contact__en">Contact</span>
           <span class="p-contact__label">お問い合わせ</span>
         </div>
         <p class="p-contact__lead">一般社団法人 雲動会へのご質問・ご相談は、<br class="u-mobile">こちらのフォームよりお問い合わせください。</p>
         <span class="p-contact__divider"></span>
 
-        <form class="p-contact__form" action="" method="post">
+        <form class="p-contact__form js-fade-in" action="" method="post">
           <div class="p-contact__field">
             <label class="p-contact__field-label">
               お名前

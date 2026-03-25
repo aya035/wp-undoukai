@@ -4,7 +4,7 @@
   position: fixed;
   right: rem(60);
   bottom: rem(40);
-  z-index: 100;
+  z-index: 90;
   width: rem(153);
   height: rem(153);
   display: flex;
@@ -17,7 +17,7 @@
   text-decoration: none;
   color: $white;
   transition: transform 0.3s;
-  padding-top: 3%;
+  padding-top: 2.5%;
 
   @include mq(md) {
     width: rem(80);
@@ -25,6 +25,7 @@
     right: rem(15);
     bottom: rem(20);
     gap: rem(4);
+    justify-content: center;;
   }
 }
 

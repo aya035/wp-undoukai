@@ -24,6 +24,46 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
     $('body').css('overflow', '');
   });
 
+  // Header scroll background
+  const $header = $('.p-header');
+  $(window).on('scroll', function() {
+    if ($(window).scrollTop() > 0) {
+      $header.addClass('is-scrolled');
+    } else {
+      $header.removeClass('is-scrolled');
+    }
+  });
+
+  // MV Slider - Seamless Infinite Scroll
+  const $mvTrack = $('.p-mv__slider-track');
+  if ($mvTrack.length > 0) {
+    let mvPosition = 0;
+    const mvSpeed = window.innerWidth <= 767 ? 0.5 : 0.8; // px per frame
+    const $mvSlides = $mvTrack.find('.p-mv__slide');
+    const slideCount = $mvSlides.length;
+
+    function getMvResetPoint() {
+      // 半分のスライド分の幅（複製開始位置）
+      const slideWidth = $mvSlides.first().outerWidth(true); // margin含む
+      return slideWidth * (slideCount / 2);
+    }
+
+    function animateMvSlider() {
+      mvPosition += mvSpeed;
+      const resetPoint = getMvResetPoint();
+
+      // リセットポイントに達したら瞬時に0に戻す
+      if (mvPosition >= resetPoint) {
+        mvPosition = 0;
+      }
+
+      $mvTrack.css('transform', 'translateX(-' + mvPosition + 'px)');
+      requestAnimationFrame(animateMvSlider);
+    }
+
+    requestAnimationFrame(animateMvSlider);
+  }
+
   // Service Slider
   const $mainTrack = $('.p-service__slider-main-track');
   const $thumbsTrack = $('.p-service__slider-thumbs-track');
@@ -39,8 +79,8 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
   function goToSlide(animate) {
     // メインスライダー
     if (animate) {
-      $mainTrack.css('transition', 'transform 0.5s ease');
-      $thumbsTrack.css('transition', 'transform 0.5s ease');
+      $mainTrack.css('transition', 'transform 1s ease-in-out');
+      $thumbsTrack.css('transition', 'transform 1s ease-in-out');
     } else {
       $mainTrack.css('transition', 'none');
       $thumbsTrack.css('transition', 'none');
@@ -71,7 +111,7 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
           mainIndex = 0;
           $mainTrack.css('transition', 'none');
           $mainTrack.css('transform', 'translateX(0)');
-        }, 500);
+        }, 1000);
       }
     } else {
       // リセット後の状態から次へ（1に移動）
@@ -82,7 +122,7 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
     // サムネイル
     if (thumbIndex >= totalThumbs) {
       // 8に達したらアニメーションで表示後、瞬時に0にリセット
-      $thumbsTrack.css('transition', 'transform 0.5s ease');
+      $thumbsTrack.css('transition', 'transform 1s ease-in-out');
       $thumbsTrack.css('transform', 'translateX(-' + (thumbIndex * thumbWidth) + 'px)');
       $thumbs.removeClass('is-active');
       $thumbs.eq(thumbIndex).addClass('is-active');
@@ -93,7 +133,7 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
         $thumbsTrack.css('transform', 'translateX(0)');
         $thumbs.removeClass('is-active');
         $thumbs.eq(0).addClass('is-active');
-      }, 500);
+      }, 1000);
     }
   }
 
@@ -116,6 +156,28 @@ jQuery(function ($) { // この中であればWordpressでも「$」が使用可
 
   if ($mainTrack.length > 0) {
     startSlider();
+  }
+
+  // Fade-in Animation
+  const fadeElements = document.querySelectorAll('.js-fade-in');
+
+  if (fadeElements.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    fadeElements.forEach((el) => observer.observe(el));
+  } else {
+    // Fallback for older browsers
+    fadeElements.forEach((el) => el.classList.add('is-visible'));
   }
 
 });

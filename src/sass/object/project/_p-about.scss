@@ -10,7 +10,7 @@
 
   @include mq(md) {
     margin-top: rem(-82);
-    padding: rem(67) 0 rem(40);
+    padding: rem(90) 0 rem(40);
     box-shadow: none;
   }
 }
@@ -111,7 +111,7 @@
 
   @include mq(md) {
     margin-top: rem(18);
-    padding: rem(10) rem(18) rem(20);
+    padding: rem(24) rem(18) rem(28);
   }
 }
 
@@ -167,9 +167,11 @@
   color: $white;
 }
 
-.p-about__btn a:hover .p-about__btn-arrow::before,
-.p-about__btn a:hover .p-about__btn-arrow::after {
+.p-about__btn a:hover .p-about__btn-arrow::before {
   background-color: $white;
+}
+
+.p-about__btn a:hover .p-about__btn-arrow::after {
   border-color: $white;
 }
 

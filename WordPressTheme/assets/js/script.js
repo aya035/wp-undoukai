@@ -25,6 +25,42 @@ jQuery(function ($) {
     $('body').css('overflow', '');
   });
 
+  // Header scroll background
+  var $header = $('.p-header');
+  $(window).on('scroll', function () {
+    if ($(window).scrollTop() > 0) {
+      $header.addClass('is-scrolled');
+    } else {
+      $header.removeClass('is-scrolled');
+    }
+  });
+
+  // MV Slider - Seamless Infinite Scroll
+  var $mvTrack = $('.p-mv__slider-track');
+  if ($mvTrack.length > 0) {
+    var getMvResetPoint = function getMvResetPoint() {
+      // 半分のスライド分の幅（複製開始位置）
+      var slideWidth = $mvSlides.first().outerWidth(true); // margin含む
+      return slideWidth * (slideCount / 2);
+    };
+    var animateMvSlider = function animateMvSlider() {
+      mvPosition += mvSpeed;
+      var resetPoint = getMvResetPoint();
+
+      // リセットポイントに達したら瞬時に0に戻す
+      if (mvPosition >= resetPoint) {
+        mvPosition = 0;
+      }
+      $mvTrack.css('transform', 'translateX(-' + mvPosition + 'px)');
+      requestAnimationFrame(animateMvSlider);
+    };
+    var mvPosition = 0;
+    var mvSpeed = window.innerWidth <= 767 ? 0.5 : 0.8; // px per frame
+    var $mvSlides = $mvTrack.find('.p-mv__slide');
+    var slideCount = $mvSlides.length;
+    requestAnimationFrame(animateMvSlider);
+  }
+
   // Service Slider
   var $mainTrack = $('.p-service__slider-main-track');
   var $thumbsTrack = $('.p-service__slider-thumbs-track');
@@ -39,8 +75,8 @@ jQuery(function ($) {
   function goToSlide(animate) {
     // メインスライダー
     if (animate) {
-      $mainTrack.css('transition', 'transform 0.5s ease');
-      $thumbsTrack.css('transition', 'transform 0.5s ease');
+      $mainTrack.css('transition', 'transform 1s ease-in-out');
+      $thumbsTrack.css('transition', 'transform 1s ease-in-out');
     } else {
       $mainTrack.css('transition', 'none');
       $thumbsTrack.css('transition', 'none');
@@ -69,7 +105,7 @@ jQuery(function ($) {
           mainIndex = 0;
           $mainTrack.css('transition', 'none');
           $mainTrack.css('transform', 'translateX(0)');
-        }, 500);
+        }, 1000);
       }
     } else {
       // リセット後の状態から次へ（1に移動）
@@ -80,7 +116,7 @@ jQuery(function ($) {
     // サムネイル
     if (thumbIndex >= totalThumbs) {
       // 8に達したらアニメーションで表示後、瞬時に0にリセット
-      $thumbsTrack.css('transition', 'transform 0.5s ease');
+      $thumbsTrack.css('transition', 'transform 1s ease-in-out');
       $thumbsTrack.css('transform', 'translateX(-' + thumbIndex * thumbWidth + 'px)');
       $thumbs.removeClass('is-active');
       $thumbs.eq(thumbIndex).addClass('is-active');
@@ -90,7 +126,7 @@ jQuery(function ($) {
         $thumbsTrack.css('transform', 'translateX(0)');
         $thumbs.removeClass('is-active');
         $thumbs.eq(0).addClass('is-active');
-      }, 500);
+      }, 1000);
     }
   }
   function startSlider() {
@@ -110,5 +146,28 @@ jQuery(function ($) {
   });
   if ($mainTrack.length > 0) {
     startSlider();
+  }
+
+  // Fade-in Animation
+  var fadeElements = document.querySelectorAll('.js-fade-in');
+  if (fadeElements.length > 0 && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+    fadeElements.forEach(function (el) {
+      return observer.observe(el);
+    });
+  } else {
+    // Fallback for older browsers
+    fadeElements.forEach(function (el) {
+      return el.classList.add('is-visible');
+    });
   }
 });

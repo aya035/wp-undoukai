@@ -213,10 +213,10 @@
   font-weight: $normal;
   color: $white;
   background-color: $gold;
-  border: none;
+  border: rem(2) solid $gold;
   border-radius: rem(12);
   cursor: pointer;
-  transition: opacity 0.3s;
+  transition: background-color 0.3s, color 0.3s;
 
   @include mq(md) {
     width: rem(351);
@@ -226,5 +226,6 @@
 }
 
 .p-contact__btn:hover {
-  opacity: 0.8;
+  background-color: $white;
+  color: $gold;
 }

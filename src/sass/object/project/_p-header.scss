@@ -1,6 +1,12 @@
 @use "global" as *;
 
+.p-header {
+  transition: background-color 0.3s;
+}
 
+.p-header.is-scrolled {
+  background-color: rgba($white, 0.9);
+}
 
 .p-header__inner {
   display: flex;
@@ -11,8 +17,8 @@
   padding: 0 rem(24);
 
   @include mq(md) {
-    height: rem(40);
-    padding: 0 rem(12);
+    height: rem(50);
+    padding: 0 rem(15);
   }
 }
 
@@ -20,7 +26,7 @@
   width: rem(257);
 
   @include mq(md) {
-    width: rem(149);
+    width: rem(180);
   }
 }
 
@@ -97,25 +103,34 @@
   line-height: 1.21;
   text-decoration: none;
   color: $white;
-  transition: opacity 0.3s;
-}
-
-.p-header__btn:hover {
-  opacity: 0.85;
+  border: rem(2) solid transparent;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
 .p-header__btn--contact {
   background-color: $accent-green;
+  border-color: $accent-green;
+}
+
+.p-header__btn--contact:hover {
+  background-color: $white;
+  color: $accent-green;
 }
 
 .p-header__btn--recruit {
   background-color: $primary;
+  border-color: $primary;
+}
+
+.p-header__btn--recruit:hover {
+  background-color: $white;
+  color: $primary;
 }
 
 .p-header__hamburger {
   display: none;
-  width: rem(15);
-  height: rem(8);
+  width: rem(24);
+  height: rem(14);
   position: relative;
   background: none;
   border: none;

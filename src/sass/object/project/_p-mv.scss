@@ -117,34 +117,21 @@
 
 .p-mv__slider-track {
   display: flex;
-  gap: rem(34);
   width: max-content;
-  animation: slider-scroll 30s linear infinite;
-
-  @include mq(md) {
-    gap: rem(6);
-  }
-}
-
-@keyframes slider-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-25%);
-  }
 }
 
 .p-mv__slide {
   flex-shrink: 0;
   width: rem(1011);
   height: rem(600);
+  margin-right: rem(34);
   border-radius: 0;
   overflow: hidden;
 
   @include mq(md) {
     width: rem(328);
     height: rem(400);
+    margin-right: rem(6);
   }
 }
 
